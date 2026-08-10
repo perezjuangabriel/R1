@@ -1,0 +1,24 @@
+/* Estilos específicos del Ejercicio 1: experimentación con CSS sobre el saludo */
+
+.saludo-card {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Título con degradado de color usando background-clip */
+.saludo-titulo {
+  font-size: clamp(2.4rem, 6vw, 3.6rem);
+  font-weight: 700;
+  margin: 0.5rem 0 0.75rem;
+  background: linear-gradient(100deg, var(--color-primary) 0%, var(--color-accent) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.saludo-subtitulo {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+  margin-bottom: 0;
+}

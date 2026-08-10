@@ -1,0 +1,148 @@
+/*
+  Design tokens compartidos de la identidad visual "R1".
+  Cada ejercicio copia este archivo de forma independiente (no se importa
+  entre proyectos), pero mantiene la misma paleta para dar consistencia
+  visual al conjunto de los 5 ejercicios. Incluye variables para modo
+  claro y modo oscuro.
+*/
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap');
+
+:root {
+  --color-bg: #eef0f6;
+  --color-surface: #ffffff;
+  --color-ink: #1b1f3b;
+  --color-ink-soft: #565b7a;
+  --color-primary: #0ea5a4;
+  --color-primary-dark: #0b8483;
+  --color-accent: #ff6b57;
+  --color-border: #dde1ee;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --shadow-card: 0 10px 30px -12px rgba(27, 31, 59, 0.18);
+  --font-display: 'Space Grotesk', 'Segoe UI', sans-serif;
+  --font-body: 'Inter', 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2.5rem 1rem;
+  background: var(--color-bg);
+  color: var(--color-ink);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.app-card {
+  width: 100%;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+  padding: 2.25rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+@media (max-width: 576px) {
+  .app-card {
+    padding: 1.5rem;
+    border-radius: var(--radius-md);
+  }
+}
+
+/* ---------- Modo oscuro ---------- */
+/* El atributo data-theme="dark" se aplica en el contenedor .app-shell
+   desde React (según el estado del componente), y sobrescribe las
+   variables de color que consume el resto de la interfaz. */
+.app-shell[data-theme='dark'] {
+  --color-bg: #10131a;
+  --color-surface: #181c27;
+  --color-ink: #eef0f6;
+  --color-ink-soft: #9aa0c3;
+  --color-primary: #2dd4d0;
+  --color-primary-dark: #14b8b3;
+  --color-accent: #ff8a76;
+  --color-border: #2a2f42;
+  --shadow-card: 0 10px 30px -12px rgba(0, 0, 0, 0.6);
+}
+
+/* Ajustes puntuales para que los componentes de Bootstrap
+   (inputs, checkboxes, listas) respeten el modo oscuro */
+.app-shell[data-theme='dark'] .form-control {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+
+.app-shell[data-theme='dark'] .form-control::placeholder {
+  color: var(--color-ink-soft);
+}
+
+.app-shell[data-theme='dark'] .form-control:focus {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+}
+
+.app-shell[data-theme='dark'] .list-group-item {
+  background-color: var(--color-surface);
+  color: var(--color-ink);
+  border-color: var(--color-border);
+}
+
+.app-shell[data-theme='dark'] .form-check-input {
+  background-color: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+/* Botón para alternar entre modo claro y oscuro */
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: var(--shadow-card);
+  z-index: 10;
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.theme-toggle svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 380px) {
+  .theme-toggle {
+    top: 0.75rem;
+    right: 0.75rem;
+    width: 38px;
+    height: 38px;
+  }
+}

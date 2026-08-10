@@ -1,0 +1,54 @@
+/* Estilos específicos del Ejercicio 5: formulario simple */
+
+.welcome-label {
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  color: var(--color-ink-soft);
+}
+
+.welcome-input {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 0.65rem 0.9rem;
+}
+
+.welcome-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.15);
+}
+
+.welcome-btn {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 0.7rem 1rem;
+  font-weight: 600;
+}
+
+.welcome-btn:hover,
+.welcome-btn:focus {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.welcome-mensaje {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--color-primary-dark);
+  background: rgba(14, 165, 164, 0.08);
+  border-radius: var(--radius-md);
+  padding: 0.85rem 1rem;
+  animation: aparecer 0.25s ease;
+}
+
+@keyframes aparecer {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome-mensaje {
+    animation: none;
+  }
+}

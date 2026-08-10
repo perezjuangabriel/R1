@@ -1,0 +1,88 @@
+/* Estilos específicos del ejercicio Tateti (tres en raya) */
+
+.board-status {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  color: var(--color-ink-soft);
+  margin-bottom: 1rem;
+}
+
+.board-status-ganador {
+  color: var(--color-primary-dark);
+  font-weight: 600;
+}
+
+/* Tablero de 3x3 con CSS grid, reemplaza el float original por algo
+   simple y responsive */
+.board-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 260px;
+  margin: 0 auto;
+}
+
+.square {
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.square:hover:not(:disabled) {
+  border-color: var(--color-primary);
+  transform: translateY(-1px);
+}
+
+.square-X {
+  color: var(--color-primary-dark);
+}
+
+.square-O {
+  color: var(--color-accent);
+}
+
+/* Historial de jugadas, con el mismo lenguaje visual que las listas
+   del resto de ejercicios (ej. lista de tareas) */
+.move-history {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.move-history-btn {
+  width: 100%;
+  text-align: left;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.85rem;
+  color: var(--color-ink);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.move-history-btn:hover {
+  border-color: var(--color-primary);
+  background: rgba(14, 165, 164, 0.08);
+}
+
+@media (max-width: 575.98px) {
+  .move-history {
+    max-height: none;
+  }
+}

@@ -1,0 +1,65 @@
+/* Estilos específicos del Ejercicio 4: lista de tareas */
+
+.task-input {
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  padding: 0.65rem 0.9rem;
+}
+
+.task-input:focus {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 3px rgba(14, 165, 164, 0.15);
+}
+
+.task-btn-agregar {
+  background: var(--color-primary);
+  color: #fff;
+  border-radius: var(--radius-md);
+  padding: 0.65rem 1.25rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.task-btn-agregar:hover,
+.task-btn-agregar:focus {
+  background: var(--color-primary-dark);
+  color: #fff;
+}
+
+.task-list {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+.task-item {
+  cursor: pointer;
+  border-color: var(--color-border);
+  transition: background 0.15s ease;
+}
+
+.task-item:hover {
+  background: rgba(14, 165, 164, 0.06);
+}
+
+.task-checkbox {
+  width: 1.15em;
+  height: 1.15em;
+  cursor: pointer;
+}
+
+.task-texto {
+  word-break: break-word;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+/* Estilo visual claro para tareas completadas: tachado + color atenuado */
+.task-item-completada .task-texto {
+  text-decoration: line-through;
+  color: var(--color-ink-soft);
+}
+
+.task-lista-vacia {
+  color: var(--color-ink-soft);
+  font-style: italic;
+  padding: 1rem 0 0.25rem;
+}
